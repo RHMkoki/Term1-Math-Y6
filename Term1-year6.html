@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year 6 Maths Term 1 Revision</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4A6FA5;
+            --secondary: #6B8CBC;
+            --accent: #FF9F1C;
+            --light: #F8F9FA;
+            --dark: #343A40;
+            --success: #28A745;
+            --danger: #DC3545;
+            --warning: #FFC107;
+            --info: #17A2B8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .week-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .week-btn {
+            background-color: white;
+            border: 3px solid var(--primary);
+            border-radius: 50px;
+            padding: 1rem 1.8rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .week-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .week-btn.active {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+        
+        .content-area {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            min-height: 500px;
+            margin-bottom: 2rem;
+        }
+        
+        .week-content {
+            display: none;
+        }
+        
+        .week-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .week-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .week-title i {
+            color: var(--accent);
+        }
+        
+        .week-description {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .lesson-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-left: 5px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .lesson-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+        }
+        
+        .lesson-title {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .lesson-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 159, 28, 0.2);
+            border-radius: 50%;
+        }
+        
+        .method-box {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border: 2px dashed var(--secondary);
+        }
+        
+        .method-title {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .method-step {
+            margin: 0.8rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .method-step:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .formula-box {
+            background-color: #e8f4fd;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid var(--secondary);
+        }
+        
+        .example-box {
+            background-color: #fff9e6;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .example-title {
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .column-method {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            border: 2px solid var(--info);
+            text-align: center;
+        }
+        
+        .number-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background-color: #f0f8ff;
+            border-radius: 8px;
+            position: relative;
+            height: 80px;
+        }
+        
+        .number-line::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--primary);
+            z-index: 1;
+        }
+        
+        .number-point {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .number-point::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            z-index: 3;
+        }
+        
+        .hop {
+            position: absolute;
+            top: 50%;
+            height: 30px;
+            background-color: rgba(255, 159, 28, 0.3);
+            border-radius: 15px;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .practice-area {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 2px solid var(--info);
+        }
+        
+        .practice-title {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .exercise {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .exercise:last-child {
+            border-bottom: none;
+        }
+        
+        .exercise-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .solution {
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .solution.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .toggle-solution {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 0.5rem;
+        }
+        
+        .toggle-solution:hover {
+            background-color: var(--secondary);
+        }
+        
+        .tip-box {
+            background-color: #e7f3ff;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--info);
+        }
+        
+        .tip-title {
+            font-weight: bold;
+            color: var(--info);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--dark);
+            color: white;
+            margin-top: 2rem;
+        }
+        
+        .key-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .key-point {
+            background-color: white;
+            border-radius: 8px;
+            padding: 0.8rem;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-top: 3px solid var(--accent);
+        }
+        
+        .carrying-box {
+            background-color: #f0f8ff;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .carrying-step {
+            display: flex;
+            align-items: center;
+            margin: 0.5rem 0;
+        }
+        
+        .carrying-number {
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .shape-visual {
+            width: 100%;
+            height: 150px;
+            background-color: #f0f8ff;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 2px solid var(--secondary);
+        }
+        
+        .shape-label {
+            position: absolute;
+            background-color: rgba(255,255,255,0.8);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .fraction-diagram {
+            display: flex;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        
+        .fraction-box {
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--dark);
+            position: relative;
+            margin-right: 1rem;
+        }
+        
+        .fraction-part {
+            position: absolute;
+            background-color: var(--accent);
+            border: 1px solid var(--dark);
+        }
+        
+        @media (max-width: 768px) {
+            .week-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .week-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .number-line {
+                flex-direction: column;
+                height: auto;
+                padding: 1.5rem 0.5rem;
+            }
+            
+            .number-line::before {
+                top: 0;
+                bottom: 0;
+                width: 3px;
+                height: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .number-point {
+                margin: 0.5rem 0;
+            }
+            
+            .number-point::before {
+                top: 50%;
+                left: -10px;
+                transform: translateY(-50%);
+            }
+            
+            .fraction-diagram {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .fraction-box {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- <header>
+        <h1><i class="fas fa-calculator"></i> Year 6 Maths Term 1 Revision</h1>
+        <p class="subtitle">Master all concepts from Weeks 2-9 with step-by-step methods, visual explanations, and interactive practice!</p>
+    </header> -->
+     <header>
+        <h1><i class="fas fa-calculator"></i> Year 6 Maths Term 1 Revision</h1>
+        <p class="subtitle">Master all concepts from Weeks 2-9 with step-by-step methods</p>
+        <p class="subtitle"><em>Teacher:</em> Ramzi Hamouti, Willow School, Algiers</p>
+    </header>
+    
+    <div class="container">
+        <div class="week-nav">
+            <button class="week-btn active" data-week="2"><i class="fas fa-plus-circle"></i> Week 2: Addition</button>
+            <button class="week-btn" data-week="3"><i class="fas fa-superscript"></i> Week 3: Algebra & BIDMAS</button>
+            <button class="week-btn" data-week="4"><i class="fas fa-ruler-combined"></i> Week 4: Measurement</button>
+            <button class="week-btn" data-week="5"><i class="fas fa-minus-circle"></i> Week 5: Subtraction</button>
+            <button class="week-btn" data-week="6"><i class="fas fa-times-circle"></i> Week 6: Multiplication</button>
+            <button class="week-btn" data-week="7"><i class="fas fa-sort-numeric-down"></i> Week 7: Negatives & Fractions</button>
+            <button class="week-btn" data-week="8"><i class="fas fa-shapes"></i> Week 8: Area & Volume</button>
+            <button class="week-btn" data-week="9"><i class="fas fa-divide"></i> Week 9: Division</button>
+        </div>
+        
+        <div class="content-area">
+            <!-- Week 2 Content -->
+            <div class="week-content active" id="week-2">
+                <h2 class="week-title"><i class="fas fa-plus-circle"></i> Week 2: Addition Strategies</h2>
+                <p class="week-description">Master mental maths tricks and written methods for adding whole numbers and decimals efficiently.</p>
+                
+                <div class="lesson-grid">
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-brain"></i></span> Mental Addition</h3>
+                        <p>Use these clever tricks to solve problems quickly in your head!</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Place Value Addition Method</div>
+                            <div class="method-step">Break numbers into place values (thousands, hundreds, tens, ones)</div>
+                            <div class="method-step">Add each place value separately</div>
+                            <div class="method-step">Combine the results</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 35,390 + 2,200</div>
+                                <p>35,000 + 2,000 = 37,000</p>
+                                <p>390 + 200 = 590</p>
+                                <p><strong>Answer: 37,000 + 590 = 37,590</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Rounding & Adjustment Method</div>
+                            <div class="method-step">Round one number to make it easier to add</div>
+                            <div class="method-step">Add the rounded number</div>
+                            <div class="method-step">Adjust for the rounding</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 287 + 399</div>
+                                <p>399 is close to 400, so add 287 + 400 = 687</p>
+                                <p>We added 1 extra, so subtract 1: 687 - 1 = 686</p>
+                                <p><strong>Answer: 686</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-columns"></i></span> Column Addition</h3>
+                        <p>When numbers are tricky, use this reliable written method.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Column Addition Method</div>
+                            <div class="method-step">Write numbers in columns, aligning place values</div>
+                            <div class="method-step">Start adding from the rightmost column (ones)</div>
+                            <div class="method-step">Carry over any extra to the next column</div>
+                            <div class="method-step">Continue left through all columns</div>
+                            
+                            <!-- <div class="carrying-box">
+                                <div class="example-title">Example with Carrying: 9 + 8</div>
+                                <div class="carrying-step">
+                                    <span class="carrying-number">9 + 8 = 17</span>
+                                    <span>Write 7 in the ones column, carry 1 to the tens column</span>
+                                </div>
+                                <div class="carrying-step">
+                                    <span class="carrying-number">1 (carried) + 0 + 0 = 1</span>
+                                    <span>Write 1 in the tens column</span>
+                                </div>
+                                <p><strong>Answer: 17</strong></p>
+                            </div> -->
+                            
+                            <div class="column-method">
+                                <!-- <div style="text-align: right;">
+                                    <div>     1 </div>
+                                    <div>   23,509</div>
+                                    <div>+  48,253</div>
+                                    <div style="border-top: 2px solid var(--dark); margin-top: 5px; padding-top: 5px;">   71,762</div>
+                                </div> -->
+                                <div class="formula-box">
+                            <pre>
+¹      ¹ 
+   23,509
++  48,253
+-----------
+   71,762
+                            </pre>
+                        </div>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Step-by-step with Carrying:</div>
+                                <p>Ones: 9 + 3 = 12 (write 2, carry 1 to tens)</p>
+                                <p>Tens: 0 + 5 + 1 (carried) = 6</p>
+                                <p>Hundreds: 5 + 2 = 7</p>
+                                <p>Thousands: 3 + 8 = 11 (write 1, carry 1 to ten thousands)</p>
+                                <p>Ten Thousands: 2 + 4 + 1 (carried) = 7</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-calculator"></i></span> Decimal Addition</h3>
+                        <p>Apply the same mental strategies to decimal numbers.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Decimal Mental Addition</div>
+                            <div class="method-step">Treat decimals as whole numbers temporarily</div>
+                            <div class="method-step">Add them mentally</div>
+                            <div class="method-step">Place the decimal point in the correct position</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 5.6 + 3.7</div>
+                                <p>Think: 56 + 37 = 93</p>
+                                <p>Now place decimal: 9.3</p>
+                                <p><strong>Answer: 9.3</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Decimal Column Addition</div>
+                            <div class="method-step">Align decimal points</div>
+                            <div class="method-step">Add as with whole numbers</div>
+                            <div class="method-step">Bring decimal point straight down</div>
+                            
+                            <div class="column-method">
+                                <div style="text-align: right;">
+                                    <div>  12.64</div>
+                                    <div>+ 19.85</div>
+                                    <div style="border-top: 2px solid var(--dark); margin-top: 5px; padding-top: 5px;">  32.49</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-area">
+                    <h3 class="practice-title"><i class="fas fa-pencil-alt"></i> Practice Exercises</h3>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 1: Mental Addition</div>
+                        <p>Solve 458 + 299 using the rounding strategy.</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>299 is close to 300, so add 458 + 300 = 758</p>
+                            <p>We added 1 extra, so subtract 1: 758 - 1 = 757</p>
+                            <p><strong>Answer: 757</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 2: Column Addition</div>
+                        <p>Solve 15,265 + 51,827 using column addition.</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <div class="column-method">
+                                <div style="text-align: right;">
+                                    <div>  15,265</div>
+                                    <div>+ 51,827</div>
+                                    <div style="border-top: 2px solid var(--dark); margin-top: 5px; padding-top: 5px;">  67,092</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 3: Decimal Addition</div>
+                        <p>Solve 7.46 + 8.27 + 16.05 using column addition.</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <div class="column-method">
+                                <div style="text-align: right;">
+                                    <div>   7.46</div>
+                                    <div>   8.27</div>
+                                    <div>+ 16.05</div>
+                                    <div style="border-top: 2px solid var(--dark); margin-top: 5px; padding-top: 5px;">  31.78</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <div class="tip-title"><i class="fas fa-lightbulb"></i> Pro Tip</div>
+                    <p>When adding decimals using column addition, always line up the decimal points to ensure you're adding the correct place values together!</p>
+                </div>
+            </div>
+            
+            <!-- Week 3 Content -->
+            <div class="week-content" id="week-3">
+                <h2 class="week-title"><i class="fas fa-superscript"></i> Week 3: Algebra & BIDMAS</h2>
+                <p class="week-description">Solve number puzzles and understand the strict rules for calculations with multiple operations.</p>
+                
+                <div class="lesson-grid">
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-question-circle"></i></span> Algebra Basics</h3>
+                        <p>Find missing numbers using letters and inverse operations.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Solving Equations with One Unknown</div>
+                            <div class="method-step">Identify the operation being performed on the unknown</div>
+                            <div class="method-step">Use the inverse (opposite) operation to isolate the unknown</div>
+                            <div class="method-step">Perform the same operation on both sides of the equation</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 34 + a = 79</div>
+                                <p>The operation is addition, so use subtraction (the inverse)</p>
+                                <p>79 - 34 = 45</p>
+                                <p><strong>Answer: a = 45</strong></p>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 14 - b = 9</div>
+                                <p>The operation is subtraction, so use subtraction (the inverse)</p>
+                                <p>14 - 9 = 5</p>
+                                <p><strong>Answer: b = 5</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-sort-alpha-down"></i></span> Two Unknowns</h3>
+                        <p>Find pairs of numbers that satisfy equations with two variables.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Finding Solutions for Two Unknowns</div>
+                            <div class="method-step">Find the relationship between the two unknowns</div>
+                            <div class="method-step">List possible number pairs that satisfy the relationship</div>
+                            <div class="method-step">Use a second equation to identify the correct pair</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: a + b = 9</div>
+                                <p>Possible pairs: (1,8), (2,7), (3,6), (4,5), (5,4), (6,3), (7,2), (8,1)</p>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: a + b = 9 and a × b = 20</div>
+                                <p>Check which pair multiplies to 20: 4 × 5 = 20</p>
+                                <p><strong>Answer: a=4, b=5 or a=5, b=4</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-list-ol"></i></span> BIDMAS Rules</h3>
+                        <p>The order of operations for calculations with +, -, ×, ÷.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">BIDMAS Order</div>
+                            <div class="formula-box">
+                                B → Brackets<br>
+                                I → Indices<br>
+                                D → Division & M → Multiplication<br>
+                                A → Addition & S → Subtraction
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example 1: (3 × 4) + 16</div>
+                                <p>Brackets first: 3 × 4 = 12</p>
+                                <p>Then addition: 12 + 16 = 28</p>
+                                <p><strong>Answer: 28</strong></p>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example 2: 3 × (4 + 16)</div>
+                                <p>Brackets first: 4 + 16 = 20</p>
+                                <p>Then multiplication: 3 × 20 = 60</p>
+                                <p><strong>Answer: 60</strong></p>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example 3: 6 + 13 × 4</div>
+                                <p>No brackets, so multiplication first: 13 × 4 = 52</p>
+                                <p>Then addition: 6 + 52 = 58</p>
+                                <p><strong>Answer: 58</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-area">
+                    <h3 class="practice-title"><i class="fas fa-pencil-alt"></i> Practice Exercises</h3>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 1: Solving Equations</div>
+                        <p>Find the value of c in the equation: c + 15 + c = 23</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>Combine like terms: 2c + 15 = 23</p>
+                            <p>Subtract 15 from both sides: 2c = 8</p>
+                            <p>Divide both sides by 2: c = 4</p>
+                            <p><strong>Answer: c = 4</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 2: Two Unknowns</div>
+                        <p>Find at least three pairs of whole numbers where e + f = 9</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>Possible pairs: (1,8), (2,7), (3,6), (4,5), (5,4), (6,3), (7,2), (8,1)</p>
+                            <p><strong>Any three of these pairs is correct</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 3: BIDMAS</div>
+                        <p>Calculate: 45 ÷ 5 + 4</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>Division first: 45 ÷ 5 = 9</p>
+                            <p>Then addition: 9 + 4 = 13</p>
+                            <p><strong>Answer: 13</strong></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <div class="tip-title"><i class="fas fa-lightbulb"></i> Pro Tip</div>
+                    <p>Remember the BIDMAS analogy: Brackets are like essential items you pack first, Multiplication/Division are your main clothes, and Addition/Subtraction are accessories you add last!</p>
+                </div>
+            </div>
+            
+            <!-- Week 4 Content -->
+            <div class="week-content" id="week-4">
+                <h2 class="week-title"><i class="fas fa-ruler-combined"></i> Week 4: Measurement</h2>
+                <p class="week-description">Convert between different units and become an expert in reading time in all formats.</p>
+                
+                <!-- <div class="key-points">
+                    <div class="key-point">
+                        <h4>Metric Conversions</h4>
+                        <p>Multiply or divide by 10, 100, or 1000 to switch between units. Use place value charts to visualize decimal movement.</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>Length Conversions</h4>
+                        <p>Convert between mm, cm, m, and km using place value knowledge. Remember key equivalences: 1cm=10mm, 1m=100cm, 1km=1000m.</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>Miles to Kilometers</h4>
+                        <p>Use the key approximation: 5 miles ≈ 8 km. Use scaling method for conversions.</p>
+                    </div>
+                </div> -->
+                 <div class="concept-grid">
+                    <div class="concept-card">
+                        <h3 class="concept-title"><span class="concept-icon">📏</span> Metric Conversions</h3>
+                        <p>Multiply or divide by 10, 100, or 1000 to switch between units.</p>
+                        
+                        <div class="example-box">
+                            <h4>Kilograms to Grams</h4>
+                            <p><strong>Rule:</strong> × 1000 (move decimal 3 places right)</p>
+                            <p><strong>Example:</strong> 3.761 kg = 3761 g</p>
+                        </div>
+                        
+                        <div class="example-box">
+                            <h4>Litres to Millilitres</h4>
+                            <p><strong>Rule:</strong> × 1000</p>
+                            <p><strong>Example:</strong> 0.72 l = 720 ml</p>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3 class="concept-title"><span class="concept-icon">🛣️</span> Miles to Kilometers</h3>
+                        <p>Use the key fact: 5 miles ≈ 8 kilometers</p>
+                        
+                        <div class="example-box">
+                            <h4>Scaling Method</h4>
+                            <p><strong>Problem:</strong> Convert 45 miles to km</p>
+                            <p><strong>Solve:</strong> 45 ÷ 5 = 9 groups</p>
+                            <p>9 × 8 = 72 km</p>
+                            <p><strong>Answer:</strong> 45 miles ≈ 72 km</p>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="practice-area">
+                    <h3 class="practice-title"><i class="fas fa-pencil-alt"></i> Practice Exercises</h3>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 1: Metric Conversion</div>
+                        <p>Convert 3.761 kg to grams.</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>1 kg = 1000 g, so multiply by 1000</p>
+                            <p>3.761 × 1000 = 3761</p>
+                            <p><strong>Answer: 3761 g</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 2: Length Conversion</div>
+                        <p>Convert 1991 m to km.</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>1 km = 1000 m, so divide by 1000</p>
+                            <p>1991 ÷ 1000 = 1.991</p>
+                            <p><strong>Answer: 1.991 km</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 3: Miles to Kilometers</div>
+                        <p>Convert 45 miles to km using the 5:8 ratio.</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>45 ÷ 5 = 9 groups of 5 miles</p>
+                            <p>9 × 8 = 72 km</p>
+                            <p><strong>Answer: 72 km</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Week 5 Content -->
+            <div class="week-content" id="week-5">
+                <h2 class="week-title"><i class="fas fa-minus-circle"></i> Week 5: Subtraction Strategies</h2>
+                <p class="week-description">Master mental and written subtraction methods for whole numbers, decimals, and money.</p>
+                
+                <div class="lesson-grid">
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-frog"></i></span> Frog Method</h3>
+                        <p>Use counting up to find differences between numbers.</p>
+                        
+                        <!-- <div class="method-box">
+                            <div class="method-title">Frog Method Steps</div>
+                            <div class="method-step">Start with the smaller number</div>
+                            <div class="method-step">Make hops to friendly numbers (next 10, 100, etc.)</div>
+                            <div class="method-step">Continue hopping until you reach the larger number</div>
+                            <div class="method-step">Add up all the hops to find the difference</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: £120.50 - £87.23</div>
+                                <p>We start at £87.23 and hop to £120.50:</p>
+                                <div class="number-line">
+                                    <div class="number-point" style="left: 0%;">£87.23</div>
+                                    <div class="number-point" style="left: 20%;">£88.00</div>
+                                    <div class="number-point" style="left: 60%;">£100.00</div>
+                                    <div class="number-point" style="left: 100%;">£120.50</div>
+                                    <div class="hop" style="left: 0%; width: 20%;">+£0.77</div>
+                                    <div class="hop" style="left: 20%; width: 40%;">+£12.00</div>
+                                    <div class="hop" style="left: 60%; width: 40%;">+£20.50</div>
+                                </div>
+                                <p>Total: £0.77 + £12.00 + £20.50 = £33.27</p>
+                                <p><strong>Answer: £33.27</strong></p>
+                            </div>
+                        </div> -->
+                        <div class="concept-grid">
+                    <div class="concept-card">
+                        <h3 class="concept-title"><span class="concept-icon">🐸</span> Frog Method for Decimals</h3>
+                        <p>Use the frog method to find differences with decimal numbers.</p>
+                        
+                        <div class="example-box">
+                            <h4>Example: 4.2 - 2.7</h4>
+                            <div class="method-step">Hop 1: 2.7 → 3.0 = 0.3</div>
+                            <div class="method-step">Hop 2: 3.0 → 4.2 = 1.2</div>
+                            <div class="method-step">Total: 0.3 + 1.2 = 1.5</div>
+                            <p><strong>Answer:</strong> 1.5</p>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h3 class="concept-title"><span class="concept-icon">💰</span> Money Subtraction</h3>
+                        <p>Calculate change using the frog method with pounds and pence.</p>
+                        
+                        <div class="example-box">
+                            <h4>Example: £100 - £64.81</h4>
+                            <div class="method-step">Hop 1: £64.81 → £65.00 = £0.19</div>
+                            <div class="method-step">Hop 2: £65.00 → £100.00 = £35.00</div>
+                            <div class="method-step">Total: £0.19 + £35.00 = £35.19</div>
+                            <p><strong>Answer:</strong> £35.19</p>
+                        </div>
+                    </div>
+                </div>
+                
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-columns"></i></span> Column Subtraction</h3>
+                        <p>Use decomposition for large number subtraction.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Column Subtraction Method</div>
+                            <div class="method-step">Write numbers in columns, aligning place values</div>
+                            <div class="method-step">Start subtracting from the rightmost column</div>
+                            <div class="method-step">If the top digit is smaller, borrow from the left column</div>
+                            <div class="method-step">Continue left through all columns</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 54,839 - 28,405</div>
+                                <div class="column-method">
+                                    <div style="text-align: right;">
+                                        <div>  54,839</div>
+                                        <div>- 28,405</div>
+                                        <div style="border-top: 2px solid var(--dark); margin-top: 5px; padding-top: 5px;">  26,434</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="carrying-box">
+                                <div class="example-title">Example with Borrowing: 52 - 37</div>
+                                <div class="carrying-step">
+                                    <span class="carrying-number">2 - 7 (can't do)</span>
+                                    <span>Borrow 1 from tens column, making 5→4 and 2→12</span>
+                                </div>
+                                <div class="carrying-step">
+                                    <span class="carrying-number">12 - 7 = 5</span>
+                                    <span>Write 5 in ones column</span>
+                                </div>
+                                <div class="carrying-step">
+                                    <span class="carrying-number">4 - 3 = 1</span>
+                                    <span>Write 1 in tens column</span>
+                                </div>
+                                <p><strong>Answer: 15</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-area">
+                    <h3 class="practice-title"><i class="fas fa-pencil-alt"></i> Practice Exercises</h3>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 1: Frog Method</div>
+                        <p>Use the Frog method to solve: 4.2 - 2.7</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>Start at 2.7 and hop to 4.2:</p>
+                            <div class="number-line">
+                                <div class="number-point" style="left: 0%;">2.7</div>
+                                <div class="number-point" style="left: 30%;">3.0</div>
+                                <div class="number-point" style="left: 100%;">4.2</div>
+                                <div class="hop" style="left: 0%; width: 30%;">+0.3</div>
+                                <div class="hop" style="left: 30%; width: 70%;">+1.2</div>
+                            </div>
+                            <p>Total: 0.3 + 1.2 = 1.5</p>
+                            <p><strong>Answer: 1.5</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 2: Column Subtraction</div>
+                        <p>Solve 72,856 - 54,327 using column subtraction.</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <div class="column-method">
+                                <div style="text-align: right;">
+                                    <div>  72,856</div>
+                                    <div>- 54,327</div>
+                                    <div style="border-top: 2px solid var(--dark); margin-top: 5px; padding-top: 5px;">  18,529</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Week 6 Content -->
+            <div class="week-content" id="week-6">
+                <h2 class="week-title"><i class="fas fa-times-circle"></i> Week 6: Multiplication Methods</h2>
+                <p class="week-description">Master mental tricks and written methods for multiplying whole numbers and decimals.</p>
+                
+                <div class="lesson-grid">
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-brain"></i></span> Mental Multiplication</h3>
+                        <p>Use these clever tricks to solve problems quickly in your head!</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">×4 Strategy: Double Twice</div>
+                            <div class="method-step">Double the number</div>
+                            <div class="method-step">Double the result again</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 16 × 4</div>
+                                <p>Double 16 = 32</p>
+                                <p>Double 32 = 64</p>
+                                <p><strong>Answer: 64</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="method-box">
+                            <div class="method-title">×8 Strategy: Double Three Times</div>
+                            <div class="method-step">Double the number</div>
+                            <div class="method-step">Double the result</div>
+                            <div class="method-step">Double the result again</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 7 × 8</div>
+                                <p>Double 7 = 14</p>
+                                <p>Double 14 = 28</p>
+                                <p>Double 28 = 56</p>
+                                <p><strong>Answer: 56</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="method-box">
+                            <div class="method-title">×5 Strategy: ×10 then ÷2</div>
+                            <div class="method-step">Multiply by 10</div>
+                            <div class="method-step">Divide the result by 2</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 24 × 5</div>
+                                <p>24 × 10 = 240</p>
+                                <p>240 ÷ 2 = 120</p>
+                                <p><strong>Answer: 120</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="method-box">
+                            <div class="method-title">×19 Strategy: ×20 then - the number</div>
+                            <div class="method-step">Multiply by 20</div>
+                            <div class="method-step">Subtract the original number</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 14 × 19</div>
+                                <p>14 × 20 = 280</p>
+                                <p>280 - 14 = 266</p>
+                                <p><strong>Answer: 266</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-columns"></i></span> Short Multiplication</h3>
+                        <p>Formal written method for multiplying by a single digit.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Short Multiplication Method</div>
+                            <div class="method-step">Write the larger number on top</div>
+                            <div class="method-step">Write the single-digit number below, aligned to the right</div>
+                            <div class="method-step">Multiply each digit of the top number by the bottom number</div>
+                            <div class="method-step">Carry over any extra to the next column</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 329 × 7</div>
+                                <div class="column-method">
+                                    <div style="text-align: right;">
+                                        <div>    329</div>
+                                        <div>  ×   7</div>
+                                        <div style="border-top: 2px solid var(--dark); margin-top: 5px; padding-top: 5px;">   2303</div>
+                                    </div>
+                                </div>
+                                <p>Step-by-step:</p>
+                                <p>9 × 7 = 63 (write 3, carry 6)</p>
+                                <p>2 × 7 = 14 + 6 (carried) = 20 (write 0, carry 2)</p>
+                                <p>3 × 7 = 21 + 2 (carried) = 23 (write 23)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-columns"></i></span> Long Multiplication</h3>
+                        <p>Formal written method for multiplying by two or more digits.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Long Multiplication Method</div>
+                            <div class="method-step">Write the larger number on top</div>
+                            <div class="method-step">Write the smaller number below, aligned to the right</div>
+                            <div class="method-step">Multiply the top number by each digit of the bottom number</div>
+                            <div class="method-step">Write each result on a new line, shifting left each time</div>
+                            <div class="method-step">Add all the results together</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 329 × 13</div>
+                                <div class="column-method">
+                                    <div style="text-align: right;">
+                                        <div>    329</div>
+                                        <div>  ×  13</div>
+                                        <div style="border-top: 1px solid var(--dark); margin-top: 5px; padding-top: 5px;">    987  (329 × 3)</div>
+                                        <div>   3290  (329 × 10)</div>
+                                        <div style="border-top: 2px solid var(--dark); margin-top: 5px; padding-top: 5px;">   4277</div>
+                                    </div>
+                                </div>
+                                <p>Step-by-step:</p>
+                                <p>329 × 3 = 987</p>
+                                <p>329 × 10 = 3290</p>
+                                <p>987 + 3290 = 4277</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-area">
+                    <h3 class="practice-title"><i class="fas fa-pencil-alt"></i> Practice Exercises</h3>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 1: Mental Multiplication</div>
+                        <p>Solve 19 × 32 using mental multiplication.</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>19 is close to 20, so calculate 20 × 32 = 640</p>
+                            <p>Subtract 32 (since we added 1 extra): 640 - 32 = 608</p>
+                            <p><strong>Answer: 608</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 2: Long Multiplication</div>
+                        <p>Solve 329 × 13 using long multiplication.</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <div class="column-method">
+                                <div style="text-align: right;">
+                                    <div>    329</div>
+                                    <div>  ×  13</div>
+                                    <div style="border-top: 1px solid var(--dark); margin-top: 5px; padding-top: 5px;">    987  (329 × 3)</div>
+                                    <div>   3290  (329 × 10)</div>
+                                    <div style="border-top: 2px solid var(--dark); margin-top: 5px; padding-top: 5px;">   4277</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Week 7 Content -->
+            <div class="week-content" id="week-7">
+                <h2 class="week-title"><i class="fas fa-sort-numeric-down"></i> Week 7: Negative Numbers & Fractions</h2>
+                <p class="week-description">Understand numbers below zero and work confidently with different types of fractions.</p>
+                
+                <div class="lesson-grid">
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-minus"></i></span> Negative Numbers</h3>
+                        <p>Understand numbers below zero and how to calculate with them.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Number Line Visualization</div>
+                            <div class="method-step">Negative numbers are to the left of zero</div>
+                            <div class="method-step">Further left = smaller number</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: Find the difference between -3 and 2</div>
+                                <div class="number-line">
+                                    <div class="number-point" style="left: 0%;">-3</div>
+                                    <div class="number-point" style="left: 30%;">-2</div>
+                                    <div class="number-point" style="left: 60%;">-1</div>
+                                    <div class="number-point" style="left: 90%;">0</div>
+                                    <div class="number-point" style="left: 100%;">2</div>
+                                </div>
+                                <p>From -3 to 0 is 3 units</p>
+                                <p>From 0 to 2 is 2 units</p>
+                                <p>Total difference: 3 + 2 = 5</p>
+                                <p><strong>Answer: 5</strong></p>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 4 - (-4)</div>
+                                <p>Subtracting a negative is like adding a positive</p>
+                                <p>4 - (-4) = 4 + 4 = 8</p>
+                                <p><strong>Answer: 8</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-divide"></i></span> Fraction Basics</h3>
+                        <p>Understand the parts of a fraction and different types of fractions.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Fraction Terminology</div>
+                            <div class="method-step">Numerator: The top number (how many parts we have)</div>
+                            <div class="method-step">Denominator: The bottom number (how many equal parts the whole is divided into)</div>
+                            
+                            <div class="fraction-diagram">
+                                <div class="fraction-box">
+                                    <div class="fraction-part" style="width: 100%; height: 20%; top: 0%;">Numerator</div>
+                                    <div class="fraction-part" style="width: 100%; height: 20%; top: 80%;">Denominator</div>
+                                    <div class="fraction-part" style="width: 100%; height: 60%; top: 20%; background-color: #e0e0e0; text-align: center; line-height: 60px;">3/4</div>
+                                </div>
+                                <div>
+                                    <p><strong>Example: 3/4</strong></p>
+                                    <p>Numerator: 3 (we have 3 parts)</p>
+                                    <p>Denominator: 4 (the whole is divided into 4 equal parts)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="method-step">Proper Fraction: Numerator < Denominator (e.g., 2/3)</div>
+                            <div class="method-step">Improper Fraction: Numerator ≥ Denominator (e.g., 5/4)</div>
+                            <div class="method-step">Mixed Number: Whole number + proper fraction (e.g., 1 1/4)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-plus"></i></span> Adding Fractions</h3>
+                        <p>Learn how to add fractions with the same and different denominators.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Adding Fractions with Same Denominator</div>
+                            <div class="method-step">Add the numerators</div>
+                            <div class="method-step">Keep the denominator the same</div>
+                            <div class="method-step">Simplify if possible</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 2/5 + 1/5</div>
+                                <p>Add numerators: 2 + 1 = 3</p>
+                                <p>Keep denominator: 5</p>
+                                <p><strong>Answer: 3/5</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Adding Fractions with Different Denominators</div>
+                            <div class="method-step">Find a common denominator (LCM of denominators)</div>
+                            <div class="method-step">Convert both fractions to have the common denominator</div>
+                            <div class="method-step">Add the numerators</div>
+                            <div class="method-step">Keep the common denominator</div>
+                            <div class="method-step">Simplify if possible</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: 1/2 + 1/3</div>
+                                <p>Common denominator of 2 and 3 is 6</p>
+                                <p>1/2 = 3/6, 1/3 = 2/6</p>
+                                <p>3/6 + 2/6 = 5/6</p>
+                                <p><strong>Answer: 5/6</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Converting Between Mixed Numbers and Improper Fractions</div>
+                            <div class="method-step">Mixed to Improper: Multiply whole number by denominator, then add numerator</div>
+                            <div class="method-step">Improper to Mixed: Divide numerator by denominator, quotient is whole number, remainder is numerator</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: Convert 2 3/4 to improper fraction</div>
+                                <p>2 × 4 = 8</p>
+                                <p>8 + 3 = 11</p>
+                                <p><strong>Answer: 11/4</strong></p>
+                            </div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: Convert 11/4 to mixed number</div>
+                                <p>11 ÷ 4 = 2 remainder 3</p>
+                                <p><strong>Answer: 2 3/4</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-area">
+                    <h3 class="practice-title"><i class="fas fa-pencil-alt"></i> Practice Exercises</h3>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 1: Negative Numbers</div>
+                        <p>Find the difference between -3 and 2.</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>From -3 to 0 is 3 units</p>
+                            <p>From 0 to 2 is 2 units</p>
+                            <p>Total difference: 3 + 2 = 5</p>
+                            <p><strong>Answer: 5</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 2: Comparing Fractions</div>
+                        <p>Which is larger: 2/3 or 5/6?</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>Convert to common denominator: 2/3 = 4/6</p>
+                            <p>Compare: 4/6 < 5/6</p>
+                            <p><strong>Answer: 5/6 is larger</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise">
+                        <div class="exercise-title">Exercise 3: Adding Fractions</div>
+                        <p>Add 1/4 + 2/3</p>
+                        <button class="toggle-solution">Show Solution</button>
+                        <div class="solution">
+                            <p><strong>Solution:</strong></p>
+                            <p>Common denominator of 4 and 3 is 12</p>
+                            <p>1/4 = 3/12, 2/3 = 8/12</p>
+                            <p>3/12 + 8/12 = 11/12</p>
+                            <p><strong>Answer: 11/12</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Week 8 Content -->
+            <div class="week-content" id="week-8">
+                <h2 class="week-title"><i class="fas fa-shapes"></i> Week 8: Area & Volume</h2>
+                <p class="week-description">Calculate perimeter, area of various shapes, and volume of 3D shapes.</p>
+                
+                <div class="lesson-grid">
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-ruler"></i></span> Perimeter</h3>
+                        <p>The distance around the outside of a 2D shape.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Perimeter Calculation</div>
+                            <div class="method-step">Add up the lengths of all sides</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: Rectangle with length 5cm and width 3cm</div>
+                                <div class="shape-visual">
+                                    <div class="shape-label" style="top: 10px; left: 10px;">Length: 5cm</div>
+                                    <div class="shape-label" style="top: 50px; right: 10px;">Width: 3cm</div>
+                                    <div style="width: 200px; height: 120px; border: 2px solid var(--primary);"></div>
+                                </div>
+                                <p>Perimeter = 2 × Length + 2 × Width</p>
+                                <p>P = 2 × 5 + 2 × 3 = 10 + 6 = 16cm</p>
+                                <p><strong>Answer: 16cm</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-square"></i></span> Area</h3>
+                        <p>The amount of space inside a 2D shape.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Area of Rectangle</div>
+                            <div class="method-step">Area = Length × Width</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: Rectangle with length 5cm and width 3cm</div>
+                                <div class="shape-visual">
+                                    <div class="shape-label" style="top: 10px; left: 10px;">Length: 5cm</div>
+                                    <div class="shape-label" style="top: 50px; right: 10px;">Width: 3cm</div>
+                                    <div style="width: 200px; height: 120px; border: 2px solid var(--primary); background-color: rgba(74, 111, 165, 0.2);"></div>
+                                </div>
+                                <p>Area = Length × Width</p>
+                                <p>A = 5 × 3 = 15cm²</p>
+                                <p><strong>Answer: 15cm²</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Area of Triangle</div>
+                            <div class="method-step">Area = ½ × Base × Height</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: Triangle with base 6cm and height 4cm</div>
+                                <div class="shape-visual">
+                                    <div class="shape-label" style="top: 10px; left: 50px;">Base: 6cm</div>
+                                    <div class="shape-label" style="top: 50px; right: 10px;">Height: 4cm</div>
+                                    <div style="width: 0; height: 0; border-left: 100px solid transparent; border-right: 100px solid transparent; border-bottom: 80px solid rgba(74, 111, 165, 0.2); position: absolute; top: 40px; left: 50px;"></div>
+                                </div>
+                                <p>Area = ½ × Base × Height</p>
+                                <p>A = ½ × 6 × 4 = 12cm²</p>
+                                <p><strong>Answer: 12cm²</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-card">
+                        <h3 class="lesson-title"><span class="lesson-icon"><i class="fas fa-cube"></i></span> Volume</h3>
+                        <p>The amount of space inside a 3D shape.</p>
+                        
+                        <div class="method-box">
+                            <div class="method-title">Volume of Rectangular Prism</div>
+                            <div class="method-step">Volume = Length × Width × Height</div>
+                            
+                            <div class="example-box">
+                                <div class="example-title">Example: Box with length 5cm, width 3cm, and height 2cm</div>
+                                <div class="shape-visual">
+                                    <div class="shape-label" style="top: 10px; left: 10px;">Length: 5cm</div>
+                                    <div class="shape-label" style="top: 50px; right: 10px;">Width: 3cm</div>
+                                    <div class="shape-label" style="bottom: 10px; left: 50px;">Height: 2cm</div>
+                                    <div style="width: 150px; height: 90px; border: 2px solid var(--primary); background-color: rgba(74, 111, 165, 0.1); position: relative;">
+                                        <div style="width: 150px; height: 90px; border: 2px solid var(--primary); background-color: rgba(74, 111, 165, 0.1); position: absolute; top: 10px; left: 10px;"></div>
+                                    </div>
+                                </div>
+                                <p>Volume = Length × Width × Height</p>
+                                <p>V = 5 × 3 × 2 = 30cm³</p>
+                                <p><strong>Answer: 30cm³</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="key-points">
+                    <div class="key-point">
+                        <h4>Length, Width, Height</h4>
+                        <p>Length: The longest dimension of an object. Width: The shorter horizontal dimension. Height: The vertical dimension.</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>Perimeter vs Area</h4>
+                        <p>Perimeter is the distance around a shape (1D measurement). Area is the space inside a shape (2D measurement).</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>Area vs Volume</h4>
+                        <p>Area measures 2D space (cm², m²). Volume measures 3D space (cm³, m³).</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Week 9 Content -->
+            <div class="week-content" id="week-9">
+                <h2 class="week-title"><i class="fas fa-divide"></i> Week 9: Division</h2>
+                <p class="week-description">Use mental strategies for division and find fractions of amounts.</p>
+                
+                <div class="key-points">
+                    <div class="key-point">
+                        <h4>Mental Division</h4>
+                        <p>÷8: Halve three times; ÷5: ÷10 then ×2; ÷25: ÷100 then ×4</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>Fractions of Amounts</h4>
+                        <p>Two steps: ÷ by denominator, then × by numerator</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>Short Division</h4>
+                        <p>Formal method with remainders as fractions; Handling zeroes in quotient</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Year 6 Maths Term 1 Revision Guide • Have fun learning mathematics!</p>
+    </footer>
+
+    <script>
+        // Week navigation functionality
+        document.querySelectorAll('.week-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons and content
+                document.querySelectorAll('.week-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelectorAll('.week-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Show corresponding content
+                const weekId = this.getAttribute('data-week');
+                document.getElementById(`week-${weekId}`).classList.add('active');
+            });
+        });
+        
+        // Toggle solution functionality
+        document.querySelectorAll('.toggle-solution').forEach(button => {
+            button.addEventListener('click', function() {
+                const solution = this.nextElementSibling;
+                solution.classList.toggle('show');
+                
+                // Change button text
+                if (solution.classList.contains('show')) {
+                    this.textContent = 'Hide Solution';
+                } else {
+                    this.textContent = 'Show Solution';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
